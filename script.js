@@ -103,6 +103,7 @@
     const update = () => {
       if (track) track.style.transform = `translate3d(${-index * 100}%, 0, 0)`;
       dots.forEach((d, i) => d.classList.toggle('active', i === index));
+      slides.forEach((slide, i) => slide.classList.toggle('rb-project-active', i === index));
       if (count) {
         count.textContent = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
       }
@@ -118,7 +119,7 @@
     const start = () => {
       stop();
       if (reducedMotion || !inView || slides.length < 2) return;
-      timer = setInterval(() => go(index + 1), 7000);
+      timer = setInterval(() => go(index + 1), 9500);
     };
 
     const go = (to, restart = false) => {
